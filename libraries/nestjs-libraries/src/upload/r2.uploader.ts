@@ -54,8 +54,10 @@ const {
 } = process.env;
 
 const R2 = new S3Client({
-  region: 'auto',
-  endpoint: `https://${CLOUDFLARE_ACCOUNT_ID}.r2.cloudflarestorage.com`,
+  region: process.env.CLOUDFLARE_ENDPOINT ? process.env.CLOUDFLARE_REGION || 'us-east-1' : 'auto',
+  // OG: CLOUDFLARE_ENDPOINT = any S3-compatible endpoint (SeaweedFS on the OG server), path-style buckets
+  endpoint: process.env.CLOUDFLARE_ENDPOINT || `https://${CLOUDFLARE_ACCOUNT_ID}.r2.cloudflarestorage.com`,
+  forcePathStyle: !!process.env.CLOUDFLARE_ENDPOINT,
   credentials: {
     accessKeyId: CLOUDFLARE_ACCESS_KEY!,
     secretAccessKey: CLOUDFLARE_SECRET_ACCESS_KEY!,

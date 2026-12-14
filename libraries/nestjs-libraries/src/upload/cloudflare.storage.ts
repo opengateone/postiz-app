@@ -47,7 +47,9 @@ class CloudflareStorage implements IUploadProvider {
     private _uploadUrl: string
   ) {
     this._client = new S3Client({
-      endpoint: `https://${accountID}.r2.cloudflarestorage.com`,
+      // OG: CLOUDFLARE_ENDPOINT = any S3-compatible endpoint (SeaweedFS on the OG server), path-style buckets
+      endpoint: process.env.CLOUDFLARE_ENDPOINT || `https://${accountID}.r2.cloudflarestorage.com`,
+      forcePathStyle: !!process.env.CLOUDFLARE_ENDPOINT,
       region,
       credentials: {
         accessKeyId: accessKey,
